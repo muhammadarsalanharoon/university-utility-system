@@ -1,6 +1,6 @@
 """Session Model"""
 
-from sqlalchemy import Column, Integer, String, ForeignKey, DateTime, Float, Enum as SQLEnum
+from sqlalchemy import Column, Integer, String, Text, ForeignKey, DateTime, Float, Enum as SQLEnum
 from sqlalchemy.orm import relationship
 from datetime import datetime
 import enum
@@ -42,7 +42,7 @@ class Session(Base):
     room = Column(String(100), nullable=True)
     
     # QR Code for attendance
-    qr_code = Column(String(500), nullable=True)  # Base64 encoded QR image
+    qr_code = Column(Text, nullable=True)  # Base64 encoded QR image
     qr_token = Column(String(255), unique=True, nullable=True)  # Unique token for QR
     qr_expires_at = Column(DateTime, nullable=True)
     
