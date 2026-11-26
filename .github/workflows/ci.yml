@@ -74,7 +74,7 @@ jobs:
       - name: Run Pytest test suite
         run: |
           cd backend
-          pytest -v
+          python -m pytest -v
 
   frontend-build:
     name: Frontend Build & Verification
